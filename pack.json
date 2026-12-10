@@ -1,6 +1,7 @@
 {
   "id": "workspace",
   "version": "0.1.0",
+  "layer": "interface",
   "says": "Tables, boards, calendars and metrics: the interface of systems people work in.",
   "depends": { "core": "0.1.0", "app": "0.1.0" },
   "kinds": {
