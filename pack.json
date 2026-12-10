@@ -1,0 +1,26 @@
+{
+  "id": "workspace",
+  "version": "0.1.0",
+  "says": "Tables, boards, calendars and metrics: the interface of systems people work in.",
+  "depends": { "core": "0.1.0", "app": "0.1.0" },
+  "kinds": {
+    "Table": "kinds/Table.schema.json",
+    "Board": "kinds/Board.schema.json",
+    "Calendar": "kinds/Calendar.schema.json",
+    "Metric": "kinds/Metric.schema.json"
+  },
+  "locate": [
+    { "in": "workspace:Table", "at": "/on_select", "kind": "'core:Action'" },
+    { "in": "workspace:Board", "at": "/on_select", "kind": "'core:Action'" },
+    { "in": "workspace:Calendar", "at": "/on_select", "kind": "'core:Action'" },
+    { "in": "workspace:Table", "at": "/filter", "kind": "'core:Expression'" },
+    { "in": "workspace:Metric", "at": "/value", "kind": "'core:Expression'" }
+  ],
+  "values": [
+    {
+      "name": "views",
+      "is": "root.parts.filter(p, p.kind in ['workspace:Table', 'workspace:Board', 'workspace:Calendar'])"
+    }
+  ],
+  "phases": ["references"]
+}

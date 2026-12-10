@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Metric",
+  "description": "A number or a few words that sum something up, with a label.",
+  "type": "object",
+  "required": ["id", "kind", "label", "value"],
+  "additionalProperties": false,
+  "properties": {
+    "id": true,
+    "kind": { "const": "workspace:Metric" },
+    "label": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "\\S" },
+    "value": { "type": "object", "description": "The value shown. Checked as core:Expression." },
+    "visible": {
+      "type": "object",
+      "description": "Shown only while this expression is true. Checked as core:Expression."
+    }
+  }
+}

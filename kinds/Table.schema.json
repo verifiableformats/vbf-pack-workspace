@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Table",
+  "description": "The records of an entity as rows and columns, which a person may search and sort.",
+  "type": "object",
+  "required": ["id", "kind", "source", "columns"],
+  "additionalProperties": false,
+  "properties": {
+    "id": true,
+    "kind": { "const": "workspace:Table" },
+    "source": { "type": "string", "description": "The entity whose records it shows." },
+    "columns": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["field", "label"],
+        "additionalProperties": false,
+        "properties": {
+          "field": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,39}$" },
+          "label": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "\\S" }
+        }
+      },
+      "description": "The fields shown, in order."
+    },
+    "search": { "type": "boolean", "description": "Whether a person may search its rows by words." },
+    "sort": {
+      "type": "object",
+      "required": ["field"],
+      "additionalProperties": false,
+      "properties": {
+        "field": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,39}$" },
+        "order": { "enum": ["asc", "desc"], "default": "asc" }
+      },
+      "description": "The order of its rows."
+    },
+    "filter": {
+      "type": "object",
+      "description": "Only the records for which this is true, read as item. Checked as core:Expression."
+    },
+    "on_select": {
+      "type": "object",
+      "description": "The action when a record is chosen, checked as core:Action. Its expressions read the record as item."
+    },
+    "visible": {
+      "type": "object",
+      "description": "Shown only while this expression is true. Checked as core:Expression."
+    }
+  }
+}

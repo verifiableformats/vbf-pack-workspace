@@ -1,0 +1,94 @@
+{
+  "description": "Examples of the workspace pack. Each file in pass/ has no problem; each file in fail/ has exactly the problems listed.",
+  "cases": [
+    {
+      "file": "pass/tasks.vbf.json",
+      "valid": true,
+      "note": "Metrics, a board whose cards move between lanes, a calendar and a filtered table of one entity, each opening the record chosen."
+    },
+    {
+      "file": "fail/source-unknown.vbf.json",
+      "valid": false,
+      "problems": ["workspace.source"],
+      "note": "A board of an entity the file does not declare."
+    },
+    {
+      "file": "fail/field-unknown.vbf.json",
+      "valid": false,
+      "problems": ["workspace.field"],
+      "note": "A table column of a field the entity does not declare."
+    },
+    {
+      "file": "fail/group-unknown.vbf.json",
+      "valid": false,
+      "problems": ["workspace.field"],
+      "note": "A board grouped by a field the entity does not declare."
+    },
+    {
+      "file": "fail/date-unknown.vbf.json",
+      "valid": false,
+      "problems": ["workspace.field"],
+      "note": "A calendar on a field the entity does not declare."
+    },
+    {
+      "file": "fail/lane-unknown.vbf.json",
+      "valid": false,
+      "problems": ["workspace.lane"],
+      "note": "A board lane for a value the grouped field does not allow."
+    },
+    {
+      "file": "fail/lane-duplicate.vbf.json",
+      "valid": false,
+      "problems": ["workspace.lane-duplicate"],
+      "note": "Two board lanes for the same value."
+    },
+    {
+      "file": "fail/move-not-needed.vbf.json",
+      "valid": false,
+      "problems": ["workspace.move", "core.action.data"],
+      "note": "A board whose cards move between lanes, without the data block."
+    },
+    {
+      "file": "fail/board-one-lane.vbf.json",
+      "valid": false,
+      "problems": ["workspace.shape"],
+      "note": "A board with a single lane."
+    },
+    {
+      "file": "fail/table-no-columns.vbf.json",
+      "valid": false,
+      "problems": ["workspace.shape"],
+      "note": "A table without columns."
+    },
+    {
+      "file": "fail/calendar-view.vbf.json",
+      "valid": false,
+      "problems": ["workspace.shape"],
+      "note": "A calendar with a view it does not have."
+    },
+    {
+      "file": "fail/metric-syntax.vbf.json",
+      "valid": false,
+      "problems": ["core.expression.syntax"],
+      "note": "A metric whose value does not parse."
+    },
+    {
+      "file": "fail/filter-syntax.vbf.json",
+      "valid": false,
+      "problems": ["core.expression.syntax"],
+      "note": "A table filter that does not parse."
+    },
+    {
+      "file": "fail/select-go-unknown.vbf.json",
+      "valid": false,
+      "problems": ["core.action.go"],
+      "note": "Choosing a card goes to a screen that does not exist."
+    },
+    {
+      "file": "fail/part-no-screen.vbf.json",
+      "valid": false,
+      "problems": ["app.part.parent"],
+      "note": "A calendar on no screen."
+    }
+  ]
+}

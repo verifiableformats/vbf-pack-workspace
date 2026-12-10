@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Calendar",
+  "description": "The records of an entity on the days of a date field.",
+  "type": "object",
+  "required": ["id", "kind", "source", "date", "title"],
+  "additionalProperties": false,
+  "properties": {
+    "id": true,
+    "kind": { "const": "workspace:Calendar" },
+    "source": { "type": "string", "description": "The entity whose records it shows." },
+    "date": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,39}$",
+      "description": "The date or date-time field that places a record on a day."
+    },
+    "title": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,39}$",
+      "description": "The field each record shows."
+    },
+    "view": {
+      "enum": ["month", "week", "agenda"],
+      "default": "month",
+      "description": "A month, a week, or a list of the coming days."
+    },
+    "on_select": {
+      "type": "object",
+      "description": "The action when a record is chosen, checked as core:Action. Its expressions read the record as item."
+    },
+    "visible": {
+      "type": "object",
+      "description": "Shown only while this expression is true. Checked as core:Expression."
+    }
+  }
+}

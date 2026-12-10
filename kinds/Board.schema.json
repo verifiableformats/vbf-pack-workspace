@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Board",
+  "description": "The records of an entity as cards in lanes, one lane per value of a field.",
+  "type": "object",
+  "required": ["id", "kind", "source", "group", "title", "lanes"],
+  "additionalProperties": false,
+  "properties": {
+    "id": true,
+    "kind": { "const": "workspace:Board" },
+    "source": { "type": "string", "description": "The entity whose records it shows." },
+    "group": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,39}$",
+      "description": "The field whose value puts a card in a lane."
+    },
+    "title": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,39}$",
+      "description": "The field each card shows as its title."
+    },
+    "show": {
+      "type": "array",
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,39}$" },
+      "description": "Up to three more fields each card shows."
+    },
+    "lanes": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["value", "label"],
+        "additionalProperties": false,
+        "properties": {
+          "value": { "type": "string", "minLength": 1, "maxLength": 60 },
+          "label": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "\\S" }
+        }
+      },
+      "description": "The lanes, in order."
+    },
+    "move": {
+      "type": "boolean",
+      "description": "Whether a person may move a card to another lane, which saves the new value of the field."
+    },
+    "on_select": {
+      "type": "object",
+      "description": "The action when a record is chosen, checked as core:Action. Its expressions read the record as item."
+    },
+    "visible": {
+      "type": "object",
+      "description": "Shown only while this expression is true. Checked as core:Expression."
+    }
+  }
+}

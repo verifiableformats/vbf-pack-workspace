@@ -1,0 +1,47 @@
+[
+  {
+    "id": "workspace.source",
+    "strength": "craft",
+    "target": "/parts/*",
+    "phase": "references",
+    "check": "!(self.kind in ['workspace:Table', 'workspace:Board', 'workspace:Calendar']) || (has(root.data) && self.source in root.data)",
+    "says": "The view shows records of an entity the file does not declare.",
+    "origin": "VBF 0: a view names one of the file's entities."
+  },
+  {
+    "id": "workspace.field",
+    "strength": "craft",
+    "target": "/parts/*",
+    "phase": "references",
+    "check": "!(self.kind in ['workspace:Table', 'workspace:Board', 'workspace:Calendar']) || !(has(root.data) && self.source in root.data && has(root.data[self.source].fields)) || ((has(self.columns) ? self.columns.map(c, c.field) : []) + (has(self.sort) ? [self.sort.field] : []) + (has(self.group) ? [self.group] : []) + (has(self.title) ? [self.title] : []) + (has(self.show) ? self.show : []) + (has(self.date) ? [self.date] : [])).all(f, f in root.data[self.source].fields)",
+    "says": "The view names a field its entity does not declare.",
+    "origin": "VBF 0: a view shows the fields its records have."
+  },
+  {
+    "id": "workspace.lane",
+    "strength": "craft",
+    "target": "workspace:Board",
+    "phase": "references",
+    "check": "!(has(root.data) && self.source in root.data && has(root.data[self.source].fields)) || !(self.group in root.data[self.source].fields) || !has(root.data[self.source].fields[self.group].values) || self.lanes.all(l, l.value in root.data[self.source].fields[self.group].values)",
+    "says": "A lane is for a value the grouped field does not allow, so no card ever sits in it.",
+    "origin": "VBF 0: a board's lanes are values of its field."
+  },
+  {
+    "id": "workspace.lane-duplicate",
+    "strength": "craft",
+    "target": "workspace:Board",
+    "phase": "references",
+    "check": "self.lanes.all(l, size(self.lanes.filter(o, o.value == l.value)) == 1)",
+    "says": "Two lanes are for the same value.",
+    "origin": "VBF 0: a card sits in one lane."
+  },
+  {
+    "id": "workspace.move",
+    "strength": "craft",
+    "target": "workspace:Board",
+    "phase": "references",
+    "check": "!(has(self.move) && self.move) || (has(root.needs) && 'data' in root.needs)",
+    "says": "The board's cards move between lanes, and the file does not list the data block in needs.",
+    "origin": "VBF 0: moving a card saves its record, which goes through the data block."
+  }
+]
