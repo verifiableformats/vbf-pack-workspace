@@ -10,9 +10,9 @@ permissions:
 
 env:
   # The verifier commit the pack is checked with. Raise it when the verifier changes the pack contract.
-  VERIFIER_REV: 30206a8033e476193b522f94ace2da70933995d7
+  VERIFIER_REV: 29283bbb8a4f30343332eb9d76599398241c01b5
   # The core pack, from verifiableformats/vbf.
-  CORE_REV: fbf10a3a43c5e6e84f9d21231fa130dcb3f885ef
+  CORE_REV: 5699d8eb65a0156d6239a47ab5be5f3964af3392
   # The app pack, from verifiableformats/vbf-pack-app.
   APP_REV: 1d7604f89213fe6a70d1e73bd100ce088f97f065
 
