@@ -14,7 +14,7 @@ env:
   # The core pack, from verifiableformats/vbf.
   CORE_REV: 5699d8eb65a0156d6239a47ab5be5f3964af3392
   # The app pack, from verifiableformats/vbf-pack-app.
-  APP_REV: 1d7604f89213fe6a70d1e73bd100ce088f97f065
+  APP_REV: dc36673ea0f99acba359141c3781e9f4ec51fed4
 
 jobs:
   check:

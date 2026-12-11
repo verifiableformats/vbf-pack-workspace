@@ -52,6 +52,7 @@
     "visible": {
       "type": "object",
       "description": "Shown only while this expression is true. Checked as core:Expression."
-    }
+    },
+    "style": { "description": "How it looks, checked as app:Style." }
   }
 }
