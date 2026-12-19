@@ -14,7 +14,7 @@ pack: its views show the records of any entity, of a pack's kind or with its own
 
 Each view's `on_select` is an action that reads the chosen record as `item`, and a table's `filter` reads each record
 as `item`. The views sit on screens and in containers of the [app](https://github.com/verifiableformats/vbf-pack-app)
-pack, like any other part.
+pack, like any other part, and take a `style` in CSS as every part of that pack does.
 
 Its rules keep a view true to its data: it shows an entity the file declares and, when the entity declares its own
 fields, only fields it has; a board's lanes are values its field allows, each once; and a board whose cards move needs
